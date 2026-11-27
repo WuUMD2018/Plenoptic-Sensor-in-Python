@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plenoptic Sensor in Python — Zernike &amp; Vortex Wavefront Sensing</title>
+  <meta name="description" content="Simulate a plenoptic wavefront sensor in Python. Explore Gaussian beams, Zernike modes and vortex phase with a desktop GUI, coherent reconstruction and open data.">
+  <link rel="canonical" href="https://wuumd2018.github.io/Plenoptic-Sensor-in-Python/">
+  <link rel="stylesheet" href="site.css">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <meta name="theme-color" content="#ededed">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Plenoptic Studio">
+  <meta property="og:title" content="Plenoptic Sensor in Python — Zernike &amp; Vortex Wavefront Sensing">
+  <meta property="og:description" content="An open Python laboratory for Gaussian beams, Zernike distortion and vortex phase. Explore the GUI, coherent inverse solver and reproducible numerical evidence.">
+  <meta property="og:url" content="https://wuumd2018.github.io/Plenoptic-Sensor-in-Python/">
+  <meta property="og:image" content="https://wuumd2018.github.io/Plenoptic-Sensor-in-Python/vortex_validation/gui_sweep.png">
+  <meta property="og:image:width" content="1480">
+  <meta property="og:image:height" content="1040">
+  <meta property="og:image:alt" content="Plenoptic Studio desktop GUI showing the six-charge vortex validation table and camera and phase plots.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Plenoptic Sensor in Python — Wavefront Sensing Laboratory">
+  <meta name="twitter:description" content="Gaussian beams, Zernike modes, vortex phase and image-driven coherent reconstruction in an open Python desktop laboratory.">
+  <meta name="twitter:image" content="https://wuumd2018.github.io/Plenoptic-Sensor-in-Python/vortex_validation/gui_sweep.png">
+  <meta name="twitter:image:alt" content="Plenoptic Studio with six vortex validation rows and scientific reconstruction plots.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "@id": "https://wuumd2018.github.io/Plenoptic-Sensor-in-Python/#software",
+    "name": "Plenoptic Sensor in Python",
+    "alternateName": "Plenoptic Studio",
+    "description": "A Python desktop laboratory for scalar plenoptic sensor simulation, Gaussian beams with Zernike and integer vortex phase, and camera-image-driven coherent reconstruction.",
+    "url": "https://wuumd2018.github.io/Plenoptic-Sensor-in-Python/",
+    "codeRepository": "https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Python 3.10 or newer",
+    "version": "1.2.0",
+    "license": "https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python/blob/main/LICENSE",
+    "codeSampleType": "full solution",
+    "isAccessibleForFree": true,
+    "image": "https://wuumd2018.github.io/Plenoptic-Sensor-in-Python/vortex_validation/gui_sweep.png",
+    "citation": [
+      "https://doi.org/10.1364/JOSAA.32.000964",
+      "https://doi.org/10.1364/OL.41.003169",
+      "https://doi.org/10.1364/JOSA.66.000207"
+    ],
+    "keywords": ["plenoptic sensor", "wavefront reconstruction", "Zernike polynomials", "optical vortex", "Fourier optics", "Python"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="Plenoptic Studio home">Plenoptic Studio<span>Python · conventional solver</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#laboratory">Laboratory</a>
+      <a href="#install">Install</a>
+      <a href="#evidence">Evidence</a>
+      <a href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python">Source on GitHub ↗</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="page-title">
+      <p class="eyebrow">Open computational optics / Version 1.2.0</p>
+      <h1 id="page-title">Plenoptic wavefront sensing,<br class="wide-only"> in Python.</h1>
+      <div class="hero-description">
+        <p class="lead">Shape a Gaussian beam. Observe its plenoptic camera image. Recover the phase with a coherent optical model.</p>
+        <p>Plenoptic Studio combines a native desktop GUI with a reusable numerical core. Explore low-order Zernike distortion and centered optical vortices, then inspect the reconstruction and its limitations.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="#install">Run the laboratory</a>
+        <a class="button secondary" href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python/blob/main/README.md">Read the full guide</a>
+      </div>
+      <p class="small">Python 3.10+ · PySide6 desktop interface · NumPy / SciPy · MIT License</p>
+      <figure class="hero-figure">
+        <a href="vortex_validation/gui_sweep.png"><img src="vortex_validation/gui_sweep.png" width="1480" height="1040" fetchpriority="high" alt="Actual Plenoptic Studio interface: a six-charge vortex validation table above the camera image, input phase, recovered phase and residual."></a>
+        <figcaption>Recorded conventional GUI validation with charge 6 selected. The scientific images are unchanged. These are noiseless simulations, not experimental accuracy measurements.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="laboratory" aria-labelledby="laboratory-title">
+      <div class="section-heading"><p class="eyebrow">01 / Build and inspect</p><h2 id="laboratory-title">One laboratory, three connected views.</h2></div>
+      <div class="cards">
+        <article><p class="index" aria-hidden="true">01</p><h3>Construct the input</h3><p>Combine signed Noll modes 1–21 on a Gaussian beam. Add integer vortex charge 0–6 with an independent slider. The smooth phase amplitude does not rescale the charge.</p></article>
+        <article><p class="index" aria-hidden="true">02</p><h3>Simulate the sensor</h3><p>Propagate the complex field through an ideal shared-focus objective and square microlens array. Set the aperture, focal lengths, pitch, beam size, camera pixels and spectrum.</p></article>
+        <article><p class="index" aria-hidden="true">03</p><h3>Inspect the inverse</h3><p>Fit the camera intensity using Noll modes 2–21 and charge candidates 0–6. Compare phase maps, circular residuals, image fit and the inferred charge separately.</p></article>
+      </div>
+      <p class="note">Piston is unobservable from intensity and is removed. The vortex is an ideal phase imprint on Gaussian amplitude, not a prescribed Laguerre–Gaussian intensity profile.</p>
+      <div class="split">
+        <figure><img src="media/wavefront_composer.png" width="1122" height="852" loading="lazy" decoding="async" alt="Zernike composer with individual signed modal strengths and a rotatable three-dimensional phase surface."><figcaption>The recorded composer demo illustrates the original Zernike workflow.</figcaption></figure>
+        <div><h3>Keep the evidence with the result</h3><p>Run individual mixtures, a 21-mode Zernike sweep, or six pure vortex charges. A background worker supports cancellation. Select a completed validation row to inspect its result.</p><p>Export PNG figures, NPZ arrays and JSON settings. Validation exports also include CSV summaries and multipage PDFs; partial sweeps retain completed cases.</p><a class="text-link" href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python/blob/main/plenoptic_studio/docs/VORTEX.md">Read the vortex controls and export conventions →</a></div>
+      </div>
+    </section>
+
+    <section class="section band" id="install" aria-labelledby="install-title">
+      <div class="wrap split install-grid">
+        <div><p class="eyebrow">02 / Run locally</p><h2 id="install-title">Start with the source.</h2><p>Install 64-bit Python 3.10 or newer, then clone the repository. The launchers create a local virtual environment and install dependencies on first launch, which requires internet access.</p><p>Windows is the recorded test platform. macOS and Linux launch instructions are provided; the published validation does not establish testing on those systems.</p><p><a href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python/archive/refs/heads/main.zip">Download the source ZIP</a> or follow the complete <a href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python#quick-start">installation guide</a>.</p></div>
+        <div>
+          <h3>Clone</h3><pre tabindex="0" aria-label="Clone the source repository"><code>git clone https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python.git
+cd Plenoptic-Sensor-in-Python</code></pre>
+          <h3>Windows</h3><pre tabindex="0" aria-label="Launch on Windows"><code>.\run_windows.bat</code></pre>
+          <h3>macOS / Linux</h3><pre tabindex="0" aria-label="Launch on macOS or Linux"><code>sh run_mac_linux.sh</code></pre>
+          <p class="small">After installation, launch directly with <code>python -m plenoptic_studio</code> from the same environment. The core API can also run without Qt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="evidence" aria-labelledby="evidence-title">
+      <p class="eyebrow">03 / Reproducible, with limits</p><h2 id="evidence-title">Read the residuals, not just the score.</h2>
+      <p class="measure">The forward simulator and conventional inverse share a low-order optical model. Close agreement is a numerical self-consistency check. It does not demonstrate experimental sensor accuracy, uniqueness, or robustness to noise and miscalibration.</p>
+      <div class="split">
+        <div><h3>What the solver assumes</h3><ul><li>Known Gaussian amplitude, ideal scalar paraxial optics and aligned square microlenses.</li><li>Twenty observable low-order Zernike modes plus one centered, nonnegative integer vortex.</li><li>Finite pupil and camera sampling, a periodic propagation window and midpoint pixel sampling.</li><li>A noiseless detector model; no unknown scintillation, saturation or arbitrary higher-order phase.</li></ul><p>The separate paper-inspired gradient / branch-cut diagnostic is a different inverse method. Its saved cases include substantial reconstruction error; it does not reproduce the published experimental accuracy.</p></div>
+        <div class="resource-list"><h3>Inspect the saved evidence</h3><a href="vortex_validation/gui_sweep_summary.csv">Six-charge GUI summary <span>CSV</span></a><a href="vortex_validation/gui_sweep_results.json">Completed GUI validation settings and results <span>JSON</span></a><a href="vortex_validation/results.json">Vortex and grid-check results <span>JSON</span></a><a href="vortex_validation/paper_geometry_results.json">Paper-dimension diagnostic, including failures <span>JSON</span></a><a href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python/blob/main/plenoptic_studio/docs/MODEL.md">Model equations and numerical assumptions <span>Guide</span></a><a href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python/blob/main/plenoptic_studio/docs/TESTING.md">Historical test and GUI verification record <span>Guide</span></a></div>
+      </div>
+      <figure><img src="vortex_validation/mixed_charge_4.png" width="1680" height="1120" loading="lazy" decoding="async" alt="Charge-4 comparison of the coherent reconstruction and separate geometric diagnostic, including camera-derived gradients and phase residuals."><figcaption>A saved charge-4 comparison. Coherent fitting and the geometric diagnostic have different assumptions; their errors must be interpreted with their sampling and pupil coverage.</figcaption></figure>
+    </section>
+
+    <section class="section band" id="demos" aria-labelledby="demos-title">
+      <div class="wrap"><p class="eyebrow">04 / See the workflow</p><h2 id="demos-title">A short tour of the desktop GUI.</h2><p class="measure">These videos are edited sequences of snapshots from the running Zernike GUI. Playback is compressed; it is not a continuous screen recording or a real-time benchmark. The current vortex workflow is shown in the first screenshot above. The <a href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python#reproduce-the-prepared-demo">prepared parameters and step-by-step guide</a> provide a text companion.</p>
+        <div class="videos">
+          <figure><video controls preload="none" poster="media/prepared_sensor.png" width="1482" height="1072" aria-label="Prepared plenoptic sensor GUI walkthrough"><source src="media/gui_walkthrough.mp4" type="video/mp4"><a href="media/gui_walkthrough.mp4">Download the GUI walkthrough MP4</a></video><figcaption><a href="media/gui_walkthrough.mp4">GUI walkthrough (MP4)</a> · Construct phase, run the sensor, inspect the four plots.</figcaption></figure>
+          <figure><video controls preload="none" poster="media/wavefront_composer.png" width="1122" height="852" aria-label="Rotating the prepared Zernike phase surface"><source src="media/wavefront_rotation.mp4" type="video/mp4"><a href="media/wavefront_rotation.mp4">Download the wavefront rotation MP4</a></video><figcaption><a href="media/wavefront_rotation.mp4">Wavefront rotation (MP4)</a> · The same prepared surface viewed from different angles.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="references" aria-labelledby="references-title">
+      <div class="split"><div><p class="eyebrow">05 / Context</p><h2 id="references-title">Methods and related work.</h2><ol class="references"><li>Wu, Ko and Davis. <a href="https://doi.org/10.1364/JOSAA.32.000964">Determining the phase and amplitude distortion of a wavefront using a plenoptic sensor</a>. <cite>JOSA A</cite> 32, 964–978 (2015).</li><li>Wu, Ko and Davis. <a href="https://doi.org/10.1364/OL.41.003169">Using a plenoptic sensor to reconstruct vortex phase structures</a>. <cite>Optics Letters</cite> 41, 3169–3172 (2016).</li><li>Noll. <a href="https://doi.org/10.1364/JOSA.66.000207">Zernike polynomials and atmospheric turbulence</a>. <cite>JOSA</cite> 66, 207–211 (1976).</li></ol><a href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python/blob/main/plenoptic_studio/docs/RESEARCH.md">Read the research notes and additional references →</a></div>
+        <aside class="related" aria-labelledby="cnn-title"><p class="eyebrow">Related repository</p><h3 id="cnn-title">Looking for the CNN edition?</h3><p><a href="https://github.com/WuUMD2018/Plenoptic-Sensor-CNN">Plenoptic Sensor CNN</a> uses a trained network for phase inference and retains an explicit coherent comparison backend. Its training domain and generalization evidence are documented separately.</p><p>This repository provides the conventional model-based solver. The two editions should not be treated as interchangeable accuracy claims.</p><a class="button secondary" href="https://wuumd2018.github.io/Plenoptic-Sensor-CNN/">Explore the CNN documentation →</a></aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><p>Plenoptic Studio · Conventional Python edition · <a href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python/blob/main/LICENSE">MIT License</a></p><nav aria-label="Footer navigation"><a href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python/issues">Report an issue</a><a href="https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python/blob/main/docs/SEO.md">Site maintenance</a><a href="sitemap.xml">Sitemap</a><a href="#page-title">Back to top ↑</a></nav></footer>
+</body>
+</html>

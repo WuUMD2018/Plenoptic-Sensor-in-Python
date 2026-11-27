@@ -5,9 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "plenoptic-studio"
 version = "1.2.0"
-description = "Coherent plenoptic sensor simulation and image-only Zernike reconstruction"
+description = "Coherent plenoptic wavefront sensor simulation with Zernike and optical vortex reconstruction"
+readme = "README.md"
+keywords = ["plenoptic sensor", "wavefront sensing", "Fourier optics", "Zernike polynomials", "optical vortex"]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26,<3", "scipy>=1.11,<2", "matplotlib>=3.8,<4", "PySide6>=6.6,<7"]
+
+[project.urls]
+Homepage = "https://wuumd2018.github.io/Plenoptic-Sensor-in-Python/"
+Documentation = "https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python#readme"
+Repository = "https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python"
+Issues = "https://github.com/WuUMD2018/Plenoptic-Sensor-in-Python/issues"
 
 [project.scripts]
 plenoptic-studio = "plenoptic_studio.gui:launch"

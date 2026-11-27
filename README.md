@@ -1,6 +1,8 @@
-# Plenoptic Sensor in Python
+# Plenoptic Sensor in Python — Zernike and Vortex Wavefront Reconstruction
 
-**Plenoptic Studio — an interactive Python laboratory for laser wavefront sensing.** Construct a Gaussian beam with low-order Zernike distortion, propagate its coherent field through a shared-focus plenoptic sensor, and reconstruct the phase from the simulated camera image.
+**Plenoptic Studio — an interactive Python laboratory for laser wavefront sensing with a conventional coherent inverse solver.** Construct a Gaussian beam with low-order Zernike distortion, propagate its coherent field through a shared-focus plenoptic sensor, and reconstruct the phase from the simulated camera image.
+
+[Documentation website](https://wuumd2018.github.io/Plenoptic-Sensor-in-Python/) · [Quick start](#quick-start) · [GUI demos](#gui-demos) · [Model and reconstruction](#mechanism-and-implemented-reconstruction) · [Validation and limitations](#validation-scope-and-limitations) · [Related CNN edition](#related-cnn-edition)
 
 The input also supports an **ideal Gaussian vortex with integer topological charge 0–6**, added to the Zernike phase. The vortex extension is based on [Wu, Ko and Davis, *Optics Letters* 41, 3169–3172 (2016)](https://doi.org/10.1364/OL.41.003169). See [vortex operation, reconstruction and validation](plenoptic_studio/docs/VORTEX.md).
 
@@ -8,7 +10,7 @@ The input also supports an **ideal Gaussian vortex with integer topological char
 
 ![Front-panel vortex validation: six charges recovered, with charge 6 selected](docs/vortex_validation/gui_sweep.png)
 
-[Quick start](#quick-start) · [GUI demos](#gui-demos) · [Prepared demo](#reproduce-the-prepared-demo) · [Model details](plenoptic_studio/docs/MODEL.md) · [Research and references](plenoptic_studio/docs/RESEARCH.md)
+[Prepared demo settings](#reproduce-the-prepared-demo) · [Detailed model equations](plenoptic_studio/docs/MODEL.md) · [Research and primary references](plenoptic_studio/docs/RESEARCH.md)
 
 ![Prepared plenoptic sensor demo: camera image, input phase, reconstruction, and residual](docs/media/prepared_sensor.png)
 
@@ -142,7 +144,7 @@ The default objective is f/40 and each MLA cell is f/33.33. The interface uses a
 
 ## Use the laboratory
 
-1. **Setup input · 21 Zernike modes** opens the phase composer. Each Noll mode has a 0–100% strength box and slider. An optional sign toggle permits negative coefficients. These are relative weights; their sum is normalized to the main peak-to-peak phase.
+1. **Setup phase · vortex + Zernike modes** opens the phase composer. Each Noll mode has a 0–100% strength box and slider. An optional sign toggle permits negative coefficients. These are relative weights; their sum is normalized to the main peak-to-peak phase.
 2. Click **View** to enable a rotatable 3D surface. Drag to rotate; changing coefficients then refreshes the surface automatically. **Finish setup** accepts the mixture and returns to the main window. Cancel discards changes.
 3. **Preview Gaussian input beam** displays the actual truncated intensity profile and cross section. The intensity, rather than field amplitude, has `sigma = beam diameter / 4`.
 4. **Run plenoptic sensor** displays the camera image, ground-truth phase, reconstructed phase, and residual. A background worker keeps controls responsive and allows cancellation.
@@ -241,6 +243,16 @@ plenoptic_studio/
 ```
 
 If startup reports a missing module, install `requirements.txt` using the same interpreter used to launch the app. On headless machines, use `demo.py` or set `QT_QPA_PLATFORM=offscreen` for tests. Offscreen screenshots are included as interface previews; the application itself is a native desktop window.
+
+## Related CNN edition
+
+[Plenoptic Sensor CNN](https://github.com/WuUMD2018/Plenoptic-Sensor-CNN) is a separate repository that uses a trained network to infer phase and charge from the camera image and physical calibration. It retains coherent optimization as an explicit comparison backend. See its [documentation website](https://wuumd2018.github.io/Plenoptic-Sensor-CNN/) for installation, training-domain assumptions and measured generalization limitations.
+
+This repository is the conventional model-based edition. Its numerical self-consistency results do not establish the CNN's accuracy, and neither simulator's results establish experimental instrument performance.
+
+## Documentation website
+
+The [Plenoptic Studio documentation site](https://wuumd2018.github.io/Plenoptic-Sensor-in-Python/) provides a responsive overview, installation links, GUI demonstrations, scientific references and direct links to the saved evidence. It is a static guide; the interactive laboratory runs locally as a Python desktop application. The page source is [docs/index.html](docs/index.html), with deployment and metadata maintenance described in [docs/SEO.md](docs/SEO.md).
 
 ## License
 
